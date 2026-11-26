@@ -47,8 +47,10 @@ belong to one issuer without being the same security.
 For nested funds, multiply weights along the evidenced path. Stop at missing
 constituent data or a repeated fund identity and retain that weight as unresolved.
 Count the fund wrapper or its decomposed underlying exposure in a total, never
-both. Preserve cash and undisclosed remainders. Top holdings alone are partial
-coverage; do not distribute the rest among the visible holdings.
+both. Preserve cash and undisclosed remainders. For `analyze_holdings`, the named
+positions beyond the returned list are already measured in `tailWeight`. Add that
+tail once. Fund weight without a named constituent is reported separately as
+`unresolvedFundWeight`.
 
 State constituent dates and whether weights describe holdings, an index or a
 proxy. An index composition is not automatically the fund's actual portfolio,
