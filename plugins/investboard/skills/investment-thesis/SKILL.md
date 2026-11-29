@@ -10,6 +10,14 @@ Clarify and revisit the reasoning behind an investment. Explore your
 assumptions, conviction and expectations, define what would change your mind,
 and use your saved theses and journal to guide future reviews.
 
+## Not professional financial advice
+
+This skill gives the investor information and analysis of their own reasoning,
+records and files. Its output is not professional financial, investment, tax
+or legal advice and does not replace a licensed professional. Say this plainly
+when the investor asks what to buy, sell or hold, or treats a result as a
+recommendation. The investor makes every decision.
+
 ## Establish the task and the investment
 
 Distinguish drafting a new thesis, recalling a saved one and reviewing it.

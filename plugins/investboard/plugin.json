@@ -1,8 +1,8 @@
 {
 	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
 	"name": "investboard",
-	"version": "2.1.4",
-	"description": "Second brain for investing. Four skills for your files; Investboard Premium unlocks the full connected portfolio and saved-record workflow.",
+	"version": "2.1.5",
+	"description": "Second brain for investing. Four skills for your files; Investboard Premium unlocks the full connected portfolio and saved-record workflow. Output is information for your own decisions, not professional financial advice.",
 	"author": {
 		"name": "Investboard",
 		"url": "https://investboard.com"

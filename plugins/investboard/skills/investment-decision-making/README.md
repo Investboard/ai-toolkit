@@ -32,6 +32,17 @@ um die Verbindung herzustellen.
 [Free und Premium vergleichen](https://investboard.com/de/preise).
 Portfolioabrufe benötigen zusätzlich Ihre Freigabe und aktiviertes Teilen.
 
+## Not professional financial advice / Keine professionelle Finanzberatung
+
+The skill's output is information to support your own decisions. It is not
+professional financial, investment, tax or legal advice and does not replace a
+licensed professional. You make every investment decision.
+
+Die Ergebnisse des Skills sind Informationen für Ihre eigenen Entscheidungen.
+Sie sind keine professionelle Finanz-, Anlage-, Steuer- oder Rechtsberatung und
+ersetzen nicht die Beratung durch zugelassene Fachleute. Jede Anlageentscheidung
+treffen Sie selbst.
+
 ## Open-source skill / Open-Source-Skill
 
 The files in this skill directory are licensed under Apache-2.0; see LICENSE,
