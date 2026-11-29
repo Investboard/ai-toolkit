@@ -7,6 +7,14 @@ backend and Premium data remain proprietary. [License scope](LICENSE.md).
 
 Use four skills to understand portfolio exposures, review a proposed change against your own rules, work through a decision or clarify an investment thesis. Start with files you supply; connect your Investboard account when you need permitted account data.
 
+## Not professional financial advice
+
+Investboard and its four skills describe your portfolio, your own rules and
+your recorded reasoning. Their output is information to support your own
+decisions. It is not professional financial, investment, tax or legal advice
+and does not replace a licensed professional. You make every investment
+decision.
+
 ## Try a rebalance review with real market data
 
 **Your portfolio has drifted. What can available cash achieve before you decide

@@ -10,6 +10,14 @@ review can build on what you have already recorded.
 Four workflows: Investment Strategy Check, Investment Decision-Making,
 Investment Thesis and Portfolio Intelligence.
 
+## Not professional financial advice
+
+Investboard and its four skills describe your portfolio, your own rules and
+your recorded reasoning. Their output is information to support your own
+decisions. It is not professional financial, investment, tax or legal advice
+and does not replace a licensed professional. You make every investment
+decision.
+
 ## Before you connect
 
 All four skills can work with files you supply without an Investboard subscription.

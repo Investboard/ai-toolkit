@@ -10,6 +10,14 @@ Connect your investment strategy to everyday choices. Review your goals,
 allocation rules and constraints, assess proposed changes against your plan,
 and understand where they support your strategy or create tension.
 
+## Not professional financial advice
+
+This skill gives the investor information and analysis of their own rules,
+records and files. Its output is not professional financial, investment, tax
+or legal advice and does not replace a licensed professional. Say this plainly
+when the investor asks what to buy, sell or hold, or treats a result as a
+recommendation. The investor makes every decision.
+
 ## Read the strategy before evaluating a move
 
 Use the authorized Investboard MCP connection at

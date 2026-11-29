@@ -10,6 +10,14 @@ Understand what drives your portfolio beneath the surface. Explore the
 investments inside your funds, shared exposures, concentration, diversification
 and historical correlations, and see how they relate to your goals and strategy.
 
+## Not professional financial advice
+
+This skill gives the investor information and analysis of their own holdings,
+records and files. Its output is not professional financial, investment, tax
+or legal advice and does not replace a licensed professional. Say this plainly
+when the investor asks what to buy, sell or hold, or treats a result as a
+recommendation. The investor makes every decision.
+
 ## Start with the investor's question
 
 Establish the portfolio or accounts in scope, the valuation date, base currency

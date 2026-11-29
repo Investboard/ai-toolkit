@@ -10,6 +10,14 @@ Bring structure to investment decisions. Consider your objectives, rules and
 past experience, work through trade-offs, and record the choice you make so
 you can revisit your reasoning later.
 
+## Not professional financial advice
+
+This skill gives the investor information and analysis of their own rules,
+records and files. Its output is not professional financial, investment, tax
+or legal advice and does not replace a licensed professional. Say this plainly
+when the investor asks what to buy, sell or hold, or treats a result as a
+recommendation. The investor makes every decision.
+
 ## Choose the right conversation
 
 Distinguish a decision being considered now from a review of past decisions.
