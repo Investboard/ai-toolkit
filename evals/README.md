@@ -22,7 +22,7 @@ captures separately and collect new evidence for a changed case.
 Use Node.js 22.20 or later. No package installation is needed.
 
 ```sh
-node --test evals/harness.test.mjs evals/capture.test.mjs
+node --test evals/*.test.mjs
 node scripts/eval-skills.mjs validate --output /tmp/investboard-eval-suite.json
 node scripts/eval-skills.mjs grade --output /tmp/investboard-eval-empty.json
 ```

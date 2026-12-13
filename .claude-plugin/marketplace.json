@@ -3,6 +3,9 @@
 	"owner": {
 		"name": "Investboard"
 	},
+	"metadata": {
+		"description": "Review your portfolio, strategy, decisions and investment theses with files you provide or a connected Investboard account."
+	},
 	"plugins": [
 		{
 			"name": "investboard",
