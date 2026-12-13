@@ -1,6 +1,6 @@
 ---
 name: investment-strategy-check
-description: Assess whether a concrete proposed buy, sell, rebalance, contribution or withdrawal fits the investor's own allocation rules and constraints. Load this skill before assessing the proposal, including when the rules are in a supplied policy file. Supports file-only comparisons without account access or a saved check, as well as authorized live mandate checks. Explain where the proposal supports the plan or creates tension; the investor decides.
+description: Explain where an investment mandate stands, which rules need attention, or whether a proposed buy, sale, rebalance, contribution or withdrawal fits the investor's constraints. Use for supplied policy files and authorized account checks.
 license: Apache-2.0
 ---
 
@@ -24,8 +24,17 @@ Use the authorized Investboard MCP connection at
 `https://app.investboard.com/mcp` for live account results. Read `get_policy`
 before live allocation reasoning, once per conversation; read again when the
 investor changes the policy or requests a fresh reading. Use `get_status` when
-they ask how the mandate stands now. Preserve freshness and `status_unknown`;
-an unavailable standing is not evidence that the portfolio is within the plan.
+they ask how the mandate stands now. Lead with the triggered rule or limit,
+even when stale evidence is the first attention item. If no trigger is reported,
+give the most useful dated fact or signed rule available. Label broker and
+valuation dates separately. Date a trigger only if its own date is supplied.
+Leave current compliance open when `status_unknown` is true. Age alone
+establishes neither a breach, a behavioral problem nor an all-clear.
+
+Across the card and reply, use at most one short sentence about limitations,
+only when they affect the answer. Never repeat a card warning. Skip status
+tables and internal labels. Offer a recovery step only if the investor can
+resolve the gap.
 
 An investor-supplied `investing.md` can support a dated document review. Treat
 it as a snapshot, not live account access or a server-produced verdict. If no
@@ -67,15 +76,16 @@ investor that it was saved. Keep the returned `check_id` as the reference for
 later reads and a stated decision. Do not rerun a successful check merely to
 obtain another identifier or a more favorable answer.
 
-Lead with the returned verdict, cite the touched rules and distinguish measured
-breaches from documented considerations. Explain the coverage, valuation date
-and anything the checker could not classify or evaluate. Surface cooling-off
-and its returned unlock time as the investor's own commitment. The investor
-decides; a breach is not permission to place an order or a veto on their choice.
+For a supported verdict, lead with it and the rule that matters. Include any
+cooling-off commitment and its unlock time. For `unavailable`, lead with the
+independent rule checks or signed ranges that remain useful. Make clear the
+proposal has no verdict. A saved check keeps its original date and outcome.
+Never infer measured weights or a pass from `policy_ranges`.
 
-For stale or missing evidence, preserve `unavailable`, explain the returned
-recovery instructions and `next_step_href`, and offer a fresh check after the
-investor updates the evidence. Do not treat an old check as a current verdict.
+For a blocked `preview_rebalance`, show any returned allocation and comparable
+gaps. Preserve the stated basis and price date. Keep unknown weights unknown.
+Do not derive trades or a funding amount from an incomplete valuation.
+
 Read-only retrieval with `get_reflection_history({ id: check_id })` can recover
 the saved result without creating another check.
 

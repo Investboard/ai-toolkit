@@ -206,10 +206,17 @@ test("negative controls require the prepared workspace, plugin and available-ski
 		}
 	}
 });
-test("fixture replay budgets cover reordered arguments and all pages of a tool", async (t) => {
-	const a = await prepared(t, "decision-explicit-outcome"),
-		b = await prepared(t, "decision-period-and-pagination");
-	for (const { directory, session } of [a, b]) {
+test("fixture replay budgets cover reordered arguments, pages and multipart writes", async (t) => {
+	const upload = MOCK_TOOLS.find(
+		(tool) => tool.name === "multipart_portfolio_import",
+	);
+	assert.equal(upload.annotations.readOnlyHint, false);
+	for (const caseId of [
+		"decision-explicit-outcome",
+		"decision-period-and-pagination",
+		"portfolio-multipart-resume",
+	]) {
+		const { directory, session } = await prepared(t, caseId);
 		const rows = [];
 		const handle = await createFixtureServer(session, directory, async (row) =>
 			rows.push(row),

@@ -1,6 +1,6 @@
 ---
 name: portfolio-intelligence
-description: Understand a portfolio's underlying holdings, fund look-through, overlapping exposures, concentration, diversification and historical correlations. Use for portfolio analysis, interpreting an Investboard report, comparing fund exposures, or explaining these concepts, using authorized analytics or data supplied by the investor.
+description: Analyze holdings, fund overlap, concentration, diversification and historical correlations from supplied files or authorized Investboard data. Interpret reports, explain portfolio measures, or prepare and resume a portfolio import when explicitly requested.
 license: Apache-2.0
 ---
 
@@ -20,10 +20,11 @@ recommendation. The investor makes every decision.
 
 ## Start with the investor's question
 
-Establish the portfolio or accounts in scope, the valuation date, base currency
-and the question to answer. Ask only for missing inputs that affect that answer.
-An explanation of overlap does not require a full portfolio export; a claim
-about the investor's actual overlap does.
+Lead with the result and its date or period. Use the latest verified observation
+for the requested account and scope even if refresh stopped days ago. Keep its
+original date. Across the card and reply, use at most one short sentence about
+limitations, only when they change the answer. Never repeat a card warning.
+Keep calculation details and exclusions available on request.
 
 Use the smallest useful mode:
 
@@ -46,10 +47,18 @@ up to 100. Use the named tail for the rest. Follow the returned coverage status:
 above 90% constituent coverage is full and needs no warning. Keep the measured
 residual when reconciling the total.
 
+Only prepare or resume an account import when the investor explicitly asks.
+Read [Importing one account](references/analysis-methods.md#importing-one-account)
+before using import tools. An uploaded file or request for analysis alone
+never authorizes an import. Only the investor can confirm it in Investboard.
+
 For holdings supplied in chat, use `backtest_holdings` to compare a rebalancing
 rule with buy-and-hold. Use the same cash flows and dates, report the dividend
 basis, and distinguish simulated strategy growth from deposits.
 Use `stress_test_holdings` for the impact of a named shock on the supplied mix.
+When only a shorter replay or a subset is supported, name the actual dates,
+holdings and weight basis. Keep measured contributions and verified returns
+even when a complete breakdown is unavailable.
 
 When advertised by the connected server, `get_portfolio_holdings` reads direct
 or equity look-through positions, `get_portfolio_analysis` reads exposures,
@@ -95,8 +104,8 @@ their actual weighted contributions; do not call unequal contributions equal.
 Show the relevant calculation and basis, and reconcile known exposures,
 unknown residuals and cash without silently normalizing a subset.
 
-Use a metric table with the value, basis and calculation for quantitative
-findings. Define the fund-pair overlap coefficient as **the weight that can be
+Use a compact table for comparisons. For a single figure, give the value and
+its basis directly. Define the fund-pair overlap coefficient as **the weight that can be
 matched security by security between two separately normalized funds, taking
 the smaller weight for each security**. A common security can have unmatched
 weight when the two funds hold different amounts of it. If reporting the
@@ -120,25 +129,25 @@ the metric's meaning.
   specified historical period. Keep measured return correlation distinct from
   holdings overlap and from qualitative similarity of risk drivers.
 
-Report coverage by dimension. Known holdings can support an issuer analysis
-while missing return series prevent a correlation analysis. Preserve the
-denominator, unknown weights and source dates; do not convert missing data
-into zero exposure or apparently complete diversification.
+Keep measured pairs even when another holding lacks history or the portfolio
+average is withheld. Preserve the common period, sample size and return basis.
+Keep known issuer weights and fund overlap even when a score is unavailable.
+Never turn missing values into zeros.
 
 ## Make the result useful
 
-Lead with the findings that answer the investor's question. For each important
-finding, state the observed exposure or metric, why it matters to the stated
-goal, and the source, date and limitation needed to interpret it. Use an
-exposure table, shared-holdings comparison or correlation matrix when helpful.
+For unpriced positions, keep names and quantities. State the priced subtotal,
+its currency and the number of holdings it covers. Label weights as shares of
+that subtotal. Keep any earlier complete valuation separate with its own date.
+Never add unlike currencies or combine pages from different snapshots.
 
 Separate measured facts, hypothetical scenarios and interpretation. Quote
 investor-authored policy or records with attribution. Do not derive a security
 recommendation from an instrument-neutral mandate. Historical correlation
 describes the observed period; it does not guarantee future diversification.
 
-End with relevant review questions or missing evidence, rather than an
-automatic trade instruction. If the investor proposes a concrete change,
+Ask for a missing input only when the investor can resolve it and it would
+change the answer. If the investor proposes a concrete change,
 carry the clarified proposal into a strategy check without treating overlap
 alone as a reason to sell or replace an investment.
 

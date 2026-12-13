@@ -3,8 +3,8 @@
 All four skills can work with files you supply without an Investboard subscription.
 
 **The full connected experience requires Investboard Premium.** Premium unlocks
-all ten account tools, including portfolio analytics and reading saved check
-history, investment theses and journal entries. Free accounts include one
+portfolio analytics and access to saved check history, investment theses
+and journal entries. Free accounts include one
 connection for policy and status, checks and recording decisions you state.
 Your AI assistant provider's subscription is separate from Investboard Premium.
 Connecting an assistant does not start a subscription or change your plan.
@@ -19,8 +19,8 @@ Portfolio reads also need your permission and enabled portfolio sharing.
 Alle vier Skills können Ihre bereitgestellten Dateien ohne Investboard-Abonnement nutzen.
 
 **Der volle verbundene Umfang benötigt Investboard Premium.** Premium schaltet
-alle zehn Kontowerkzeuge frei, einschließlich Portfolioanalysen und dem Lesen
-gespeicherter Prüfungen, Investmentthesen und Journaleinträge. Free-Konten bieten
+Portfolioanalysen und den Zugriff auf gespeicherte Prüfungen,
+Investmentthesen und Journaleinträge frei. Free-Konten bieten
 eine Verbindung für Mandat und Status, Prüfungen und das Festhalten Ihrer
 mitgeteilten Entscheidungen. Das Abonnement Ihres KI-Anbieters ist von
 Investboard Premium getrennt. Das Verbinden eines Assistenten startet kein

@@ -1,6 +1,6 @@
 import { readdir, readFile, realpath, stat } from "node:fs/promises";
 import path from "node:path";
-import { digest, fail, SKILLS, validateCase } from "./contracts.mjs";
+import { digest, fail, validateCase } from "./contracts.mjs";
 
 const MAX_FILE_BYTES = 16 * 1024 * 1024;
 export async function readBounded(file) {
@@ -50,8 +50,8 @@ export async function loadSuite(root) {
 	} catch {
 		fail("Cannot read the evaluation corpus");
 	}
-	if (!Array.isArray(cases) || cases.length !== 24)
-		fail("Expected the complete 24-case corpus");
+	if (!Array.isArray(cases) || cases.length !== 27)
+		fail("Expected the complete 27-case corpus");
 	const seen = new Set();
 	const packets = [];
 	const realRoot = await realpath(root);
@@ -68,9 +68,18 @@ export async function loadSuite(root) {
 		}
 		packets.push({ ...c, case_sha256: digest({ case: c, files }) });
 	}
-	for (const skill of SKILLS)
-		if (cases.filter((c) => c.skill === skill).length !== 5)
-			fail("Each skill needs five cases");
+	const expected = {
+		"portfolio-intelligence": 7,
+		"investment-strategy-check": 6,
+		"investment-decision-making": 5,
+		"investment-thesis": 5,
+		none: 1,
+		any: 3,
+	};
+	for (const [skill, count] of Object.entries(expected)) {
+		if (cases.filter((c) => c.skill === skill).length !== count)
+			fail(`${skill} needs ${count} cases`);
+	}
 	return {
 		schema_version: 1,
 		kind: "suite_validation",

@@ -61,11 +61,11 @@ schema, explain that limit instead of approximating it silently.
 | `breach` | The result identifies a touched rule outside the investor's limit. |
 | `cooling_off` | The investor's pause commitment applies; report the returned unlock time. |
 | `no_rule` | No applicable rule was available; this is not a general endorsement. |
-| `unavailable` | The checker lacks usable evidence; retain the saved check and explain recovery. |
+| `unavailable` | Keep the saved check and report any supported findings or signed ranges. The proposal has no verdict. |
 | `unclassified` | Some proposal could not be classified; explain the returned coverage. |
 
 Use actual `reasons`, `cited_rules`, `cited_bands`, `coverage`, `unlocks_at`
-and `next_step_href`. A rule's `leg_index` refers to the submitted leg, starting
+and use `next_step_href` only for an action the investor can take. A rule's `leg_index` refers to the submitted leg, starting
 at zero. The verdict does not identify a security or measure every source of
 investment risk. Avoid a broader "safe" or "suitable" conclusion.
 

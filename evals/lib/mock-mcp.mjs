@@ -17,6 +17,8 @@ const descriptions = {
 	get_portfolio_correlations: "Read measured historical correlations.",
 	prepare_portfolio_import:
 		"Stage supplied portfolio data for investor confirmation.",
+	multipart_portfolio_import:
+		"Stage one account using version 2, batch_id and command with action start, part, finalize or cancel.",
 	get_portfolio_import: "Read this client's import submission status.",
 };
 export const MOCK_TOOLS = Object.entries(descriptions)
@@ -30,6 +32,7 @@ export const MOCK_TOOLS = Object.entries(descriptions)
 				"check_action",
 				"record_decision",
 				"prepare_portfolio_import",
+				"multipart_portfolio_import",
 			].includes(name),
 			destructiveHint: ["check_action", "record_decision"].includes(name),
 			openWorldHint: false,

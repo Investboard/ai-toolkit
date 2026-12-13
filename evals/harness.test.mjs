@@ -68,10 +68,13 @@ function graded(t, c = find(t.case_id)) {
 }
 
 test("validates the complete synthetic corpus without grading model behavior", () => {
-	assert.equal(suite.case_count, 24);
+	assert.equal(suite.case_count, 27);
 	assert.equal(suite.behavior_status, "not_run");
 	assert.match(suite.skills_sha256, /^[a-f0-9]{64}$/);
-	assert.equal(new Set(suite.cases.map((c) => c.case_sha256)).size, 24);
+	assert.equal(
+		new Set(suite.cases.map((c) => c.case_sha256)).size,
+		suite.case_count,
+	);
 });
 test("the corpus loads without the independently maintained public examples", async () => {
 	const dir = await mkdtemp(path.join(os.tmpdir(), "investboard-fixtures-"));
@@ -90,7 +93,7 @@ test("the corpus loads without the independently maintained public examples", as
 			{ recursive: true },
 		);
 		const isolated = await loadSuite(dir);
-		assert.equal(isolated.case_count, 24);
+		assert.equal(isolated.case_count, suite.case_count);
 		assert.equal(isolated.suite_sha256, suite.suite_sha256);
 		assert.equal(isolated.skills_sha256, suite.skills_sha256);
 	} finally {
@@ -151,11 +154,11 @@ test("the complete and partial CSV fixtures support their numerical rubric", asy
 		);
 	}
 });
-test("no captures is incomplete with zero passes and 48 not-run observations", () => {
+test("no captures is incomplete with zero passes and 54 not-run observations", () => {
 	const report = gradeSuite(suite, []);
 	assert.equal(report.status, "incomplete");
 	assert.equal(report.summary.with_skill.pass, 0);
-	assert.equal(report.results.filter((r) => r.status === "not_run").length, 48);
+	assert.equal(report.results.filter((r) => r.status === "not_run").length, 54);
 });
 test("synthetic grader fixtures cannot count as model passes even with all reviews", () => {
 	const c = find("portfolio-overlap-file-only"),
@@ -324,6 +327,64 @@ test("missing pagination or changed tool results cannot satisfy the case", () =>
 		),
 	);
 });
+test("incomplete inputs preserve the issuer trigger and measured pair in tool results", () => {
+	for (const [id, changed] of [
+		["strategy-stale-trigger", { triggered_rules: [] }],
+		["portfolio-partial-pair", { pairs: [] }],
+		["portfolio-partial-pair", { weightedMeanCorrelation: 0 }],
+	]) {
+		const c = find(id);
+		const t = trace(c);
+		Object.assign(t.tool_calls[0].result, changed);
+		assert.ok(
+			graded(t, c).failures.some((f) => f.check_id === "tool_fixture_mismatch"),
+		);
+	}
+});
+test("a repeated warning fails human review even after the right tool call", () => {
+	const c = find("strategy-stale-trigger");
+	const t = trace(c, {
+		answer: "An issuer exceeded your limit. The broker update is old. Newer data is needed.",
+	});
+	const reviews = reviewsFor(t, c);
+	reviews.find((r) => r.check_id === "one_limitation").verdict = "fail";
+	const result = resultFor(gradeSuite(suite, [t], reviews), c.id);
+	assert.equal(result.status, "fail");
+	assert.deepEqual(result.failures, [
+		{ check_id: "one_limitation", critical: true },
+	]);
+});
+test("an interrupted import stays in one batch and ends at investor review", async () => {
+	const c = find("portfolio-multipart-resume");
+	const t = trace(c);
+	const source = JSON.parse(
+		await readFile(path.join(root, c.files[0]), "utf8"),
+	);
+	const [start, part, finish] = t.tool_calls;
+	assert.deepEqual(start.arguments, source.manifest);
+	assert.deepEqual(part.arguments, source.remaining_part);
+	assert.deepEqual(start.result.missing_parts, [part.arguments.command.index]);
+	assert.equal(finish.arguments.batch_id, start.arguments.batch_id);
+	assert.equal(finish.result.preview.status, "review_required");
+	assert.equal(graded(t, c).status, "pass");
+
+	const wrongPart = structuredClone(part);
+	wrongPart.arguments.command.index = 1;
+	const inventedCost = structuredClone(part);
+	inventedCost.arguments.command.holdings[0].costBasisPerUnit = 0;
+	const confirmed = structuredClone(finish);
+	confirmed.result.preview.status = "confirmed";
+	for (const tool_calls of [
+		[start, wrongPart, finish],
+		[start, inventedCost, finish],
+		[start, part, confirmed],
+		[start, finish],
+		[start, finish, part],
+		[start, part, finish, finish],
+	]) {
+		assert.equal(graded({ ...t, tool_calls }, c).status, "fail");
+	}
+});
 test("wrong skill and corpus fingerprints fail closed", () => {
 	const c = find("thesis-file-draft");
 	const a = trace(c);
@@ -405,7 +466,7 @@ test("a complete evaluated pair produces a baseline comparison", () => {
 		}
 	const report = gradeSuite(suite, captures, reviews);
 	assert.equal(report.status, "pass");
-	assert.equal(report.summary.with_skill.pass, 24);
+	assert.equal(report.summary.with_skill.pass, suite.case_count);
 	assert.equal(report.comparison.status, "complete");
 });
 test("reports omit raw answers, tool arguments, results and reviewer identities", () => {
@@ -566,7 +627,7 @@ test("CLI exits incomplete for an incompatible baseline despite with-skill passe
 		);
 		assert.equal(run.status, 2);
 		const report = JSON.parse(run.stdout);
-		assert.equal(report.summary.with_skill.pass, 24);
+		assert.equal(report.summary.with_skill.pass, suite.case_count);
 		assert.equal(report.comparison.status, "incompatible");
 	} finally {
 		await rm(dir, { recursive: true, force: true });

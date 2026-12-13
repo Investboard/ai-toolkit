@@ -20,6 +20,11 @@ recommendation. The investor makes every decision.
 
 ## Establish the task and the investment
 
+Lead with the requested reasoning, dated record or review question. Keep
+the investor's own words available when market data or a linked check is
+missing. Across the card and reply, use at most one short sentence about
+limitations, only when they affect the answer. Never repeat a card warning.
+
 Distinguish drafting a new thesis, recalling a saved one and reviewing it.
 Clarify the investor's named investment and goal without choosing a security
 for them. For a live record, use the authorized Investboard MCP connection at
