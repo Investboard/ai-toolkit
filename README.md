@@ -92,12 +92,17 @@ The repository also includes a portable Agent Plugins manifest and a Codex marke
 
 ## Analyze holdings without an account
 
-The same MCP endpoint also provides `analyze_holdings` and
-`stress_test_holdings` for holdings you supply in the conversation. These two
-tools need no Investboard sign-in and read or save nothing in an account.
+Use `analyze_holdings` for exposures, `stress_test_holdings` for a named shock
+or `backtest_holdings` to compare rebalancing with buy-and-hold. These tools
+use holdings you supply in the conversation without signing in or saving them
+to an account.
 Supply your actual ISINs, weights or values and currency; missing reference data
 is reported as partial or unresolved. Historical stress results replay the past,
 not a forecast. Your assistant provider's requirements and usage limits apply.
+
+If a price or return series is missing, the skills keep the dated results that
+still answer the question. For example, two funds can have a measured 52-week
+correlation even when the portfolio average is unavailable.
 
 ## Connect your Investboard account
 
@@ -134,7 +139,18 @@ Start with: “Read my Investboard policy and explain its date and rules. Do not
 | `get_performance_explanation`, `preview_rebalance`, `get_decision_outcomes` | Explain whole-portfolio performance, compare contribution and sale alternatives, and revisit recorded decision outcomes. The comparison saves no check or plan. |
 | `get_review_changes`, `prepare_review`, `get_prepared_review`, `get_approved_review` | Read changes since a review, prepare the investor's stated reasoning for approval in Investboard, and retrieve prepared or approved reviews. Preparing a review does not approve it. |
 | `list_stress_scenarios`, `start_stress_test`, `get_stress_test` | Replay a historical crisis over today's holdings. Starting a run saves it in stress-test history; it changes no holdings. |
-| `prepare_portfolio_import`, `get_portfolio_import` | Stage supplied holdings and read the receipt. The investor must confirm the import in Investboard before anything enters their portfolio. |
+| `prepare_portfolio_import`, `multipart_portfolio_import`, `get_portfolio_import` | Prepare one account for review, resume an interrupted upload and read the receipt. |
+
+### Prepare or resume an import
+
+Request an import explicitly and approve `portfolio:import` on a connection
+that supports it. A request to analyze a file leaves your account unchanged.
+For a large statement, keep the same account, client and original batch
+details. Ask your assistant to resume the upload and send only the missing
+parts. Check flagged rows in the single preview and confirm in Investboard.
+Only a confirmed import changes your portfolio.
+
+### Availability
 
 The hosted tool catalog updates independently of the four packaged skills.
 Published directories may expose new tools only after their checks finish. If a
@@ -162,7 +178,7 @@ Update the installed skills or plugin through your client’s update flow. Updat
 
 ## Evaluate the skills
 
-The [offline evaluation harness](evals/README.md) includes 24 synthetic scenarios for the four skills. Validate the cases locally or grade saved agent traces with explicit human review. The harness makes no model calls; synthetic fixtures and missing runs do not count as behavior passes.
+The [offline evaluation harness](evals/README.md) includes 27 synthetic scenarios for the four skills. Validate the cases locally or grade saved agent traces with explicit human review. The harness makes no model calls; synthetic fixtures and missing runs do not count as behavior passes.
 
 ## License and help
 

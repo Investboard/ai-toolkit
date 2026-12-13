@@ -140,13 +140,11 @@ failure, never as a behavior pass.
 Collect the normalized rows into a private JSONL file, then use the existing
 [grading and human-review workflow](README.md#grade-and-review). No model judge
 is required. Review the original streams, answers, numeric reasoning and consent
-against both rubric checks. Do not auto-mark qualitative checks as passed.
+against each case's full rubric. Do not auto-mark qualitative checks as passed.
 
-Eight cases cover only part of the 24-case corpus: the full report remains
-incomplete with the other 16 cases marked `not_run`. A complete improvement
-score requires all 48 compatible observations; do not turn this smoke test into
-a full-suite, production OAuth, directory-install or multi-client acceptance
-claim.
+The eight smoke cases leave 19 of the 27 scenarios marked `not_run`.
+A full comparison requires all 54 compatible observations. Production OAuth,
+directory installation and multi-client acceptance need separate checks.
 
 ## Local verification
 

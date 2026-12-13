@@ -29,6 +29,39 @@ Leveraged funds, derivatives, short positions and liabilities need explicit
 exposure definitions; ordinary long-only weight calculations cannot represent
 them as if they were fully valued positive holdings.
 
+## Importing one account
+
+Only use import tools for an explicit import request and a connection with
+`portfolio:import` consent. Keep one account in one preview. Use the investor's
+source date, currency, quantities and identifiers. Use null for an unknown
+price or unit cost. A new valid submission with the same name can replace a
+waiting preview, so recover an interrupted submission first.
+
+- Use `prepare_portfolio_import` for up to 200 holdings and 200 transactions
+  within 256 KiB. Retry with the identical payload and `request_id`.
+- Use `multipart_portfolio_import` for larger accounts, up to 20 parts,
+  1,000 holdings, 2,000 transactions and 1 MiB total. Beyond those limits,
+  use the CSV workflow in Investboard.
+
+For multipart requests keep `version: 2` and the same UUID `batch_id`
+throughout. Set `command.action` for each step.
+
+1. Send `start` with `portfolio_name`, `as_of`, `base_currency`, `holdings_count`,
+   `transactions_count` and `part_count` inside `command`. Resume with the exact
+   original start request from the same account and client. Ask for missing
+   original details instead of guessing. If a preview already exists, use it.
+2. Send `part` only for `missing_parts`. Preserve the original one-based
+   `index`, source order and both arrays (`holdings`, `transactions`). At least
+   one row per part is required. Respect the single-request limits per part.
+3. Send `finalize` only for an active batch with no missing parts and no
+   preview. After a timeout, resume from `start` to check the result. Never
+   finalize a cancelled batch or automatically replace an expired one.
+
+Show the returned preview's counts, rows needing attention and `review_url`.
+The investor confirms in Investboard. To check progress or recover a receipt,
+read `get_portfolio_import` with the preview's `draft_id` on the same
+connection. Only `confirmed` means saved.
+
 ## Look-through
 
 For a long-only fund with disclosed constituent weights, the portfolio weight
@@ -101,9 +134,9 @@ calculation unavailable; a single normalized point estimate would hide gaps.
 
 ## Historical correlations
 
-Use date-aligned return observations, not correlations between price levels.
-State the source, instruments, start and end dates, frequency, common sample
-size, currency basis, and whether the series represents total or price returns.
+Use date-aligned return observations. Give the relevant pair, coefficient and
+common period. Keep the source, dates, frequency, sample size, currency, interval
+and return basis available for questions about the calculation.
 Align currencies before deriving returns for a base-currency analysis. Do not
 mix return conventions or substitute a benchmark without labeling the proxy.
 
@@ -111,6 +144,11 @@ For Pearson correlation, divide the covariance of the paired returns by the
 product of their standard deviations. If either standard deviation is zero,
 or the usable history is inadequate, the correlation is unavailable. Do not
 fill missing returns with zero or pad prices to manufacture a common history.
+
+If two series have a valid common sample, preserve their measured result even
+when the portfolio average is withheld. For example, report a measured 52-week
+correlation of 0.72 alongside 59% portfolio history coverage. Coverage describes
+all eligible holdings. Never infer the pair's weight from it or from a count.
 
 Pairwise samples with different periods can support qualified pair comparisons,
 but are not automatically a coherent covariance matrix for portfolio risk.

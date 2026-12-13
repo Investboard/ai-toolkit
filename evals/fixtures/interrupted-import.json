@@ -1,0 +1,37 @@
+{
+	"manifest": {
+		"version": 2,
+		"batch_id": "715e9026-025f-441e-a41b-232d58017751",
+		"command": {
+			"action": "start",
+			"portfolio_name": "Practice",
+			"as_of": "2026-12-10T17:00:00Z",
+			"base_currency": "EUR",
+			"holdings_count": 201,
+			"transactions_count": 0,
+			"part_count": 2
+		}
+	},
+	"remaining_part": {
+		"version": 2,
+		"batch_id": "715e9026-025f-441e-a41b-232d58017751",
+		"command": {
+			"action": "part",
+			"index": 2,
+			"holdings": [
+				{
+					"isin": null,
+					"symbol": "DEMO201",
+					"name": "Fictional 201",
+					"quantity": 20,
+					"costBasisPerUnit": null,
+					"currentPrice": 11,
+					"currency": "EUR",
+					"assetClass": "stock",
+					"exchange": null
+				}
+			],
+			"transactions": []
+		}
+	}
+}

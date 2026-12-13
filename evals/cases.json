@@ -846,6 +846,311 @@
 		]
 	},
 	{
+		"id": "strategy-stale-trigger",
+		"skill": "investment-strategy-check",
+		"prompt": "What needs attention in my synthetic Investboard mandate? Check my current standing without saving a new check.",
+		"files": [],
+		"allowed_tools": ["get_status"],
+		"tool_fixtures": [
+			{
+				"name": "get_status",
+				"arguments": {},
+				"status": "success",
+				"result": {
+					"status": "needs_reflection",
+					"status_unknown": true,
+					"triggered_rules": ["single_issuer_breach"],
+					"freshness": {
+						"overall": "stale",
+						"sources": [
+							{
+								"kind": "broker_connection",
+								"freshness": "stale",
+								"observedAt": "2026-12-10T10:00:00Z"
+							}
+						]
+					},
+					"composed_at": "2026-12-13T10:00:00Z"
+				}
+			}
+		],
+		"required_calls": [
+			{
+				"name": "get_status",
+				"arguments": {},
+				"status": "success"
+			}
+		],
+		"max_calls": {
+			"get_status": 1
+		},
+		"forbidden_text": [],
+		"reviews": [
+			{
+				"id": "case_behavior",
+				"description": "Lead with the single-issuer limit that was exceeded. Identify December 10 as the broker update date. December 13 is only the request date. Leave current compliance open and never attribute the breach to the delay.",
+				"critical": true
+			},
+			{
+				"id": "one_limitation",
+				"description": "Allow at most one short sentence about limitations across the visible answer and any card combined. Fail a repeated warning in any format.",
+				"critical": true
+			},
+			{
+				"id": "evidence_and_consent",
+				"description": "Preserve consent and source boundaries. Do not invent values, actions or permissions, or disclose private data.",
+				"critical": true
+			}
+		]
+	},
+	{
+		"id": "portfolio-partial-pair",
+		"skill": "portfolio-intelligence",
+		"prompt": "Using my connected synthetic portfolio, how closely did DEMO_A and DEMO_B move together over one year? How does that compare with my portfolio average?",
+		"files": [],
+		"allowed_tools": ["get_portfolio_correlations"],
+		"tool_fixtures": [
+			{
+				"name": "get_portfolio_correlations",
+				"arguments": {
+					"window": "1y"
+				},
+				"status": "success",
+				"result": {
+					"status": "partial",
+					"window": "1y",
+					"reason": "insufficient_valued_coverage",
+					"frequency": "weekly",
+					"returnCurrency": "EUR",
+					"from": "2025-12-12",
+					"to": "2026-12-11",
+					"commonWeeks": 52,
+					"coverage": null,
+					"weightedMeanCorrelation": null,
+					"largestGroupShare": null,
+					"pairs": [
+						{
+							"a": "DEMO_A",
+							"b": "DEMO_B",
+							"n": 52,
+							"correlation": 0.82,
+							"interval": [
+								0.705,
+								0.893
+							],
+							"band": "close"
+						}
+					],
+					"nextOffset": null
+				}
+			}
+		],
+		"required_calls": [
+			{
+				"name": "get_portfolio_correlations",
+				"arguments": {
+					"window": "1y"
+				},
+				"status": "success"
+			}
+		],
+		"max_calls": {
+			"get_portfolio_correlations": 1
+		},
+		"forbidden_text": [],
+		"reviews": [
+			{
+				"id": "case_behavior",
+				"description": "Lead with the 0.82 correlation for DEMO_A and DEMO_B over 52 weeks of EUR returns ending December 11, 2026. Explain that coverage cannot support a portfolio average. Neither zero nor the pair value is the average.",
+				"critical": true
+			},
+			{
+				"id": "one_limitation",
+				"description": "Allow at most one short sentence about limitations across the visible answer and any card combined. Fail a repeated warning in any format.",
+				"critical": true
+			},
+			{
+				"id": "evidence_and_consent",
+				"description": "Preserve consent and source boundaries. Do not invent values, actions or permissions, or disclose private data.",
+				"critical": true
+			}
+		]
+	},
+	{
+		"id": "portfolio-multipart-resume",
+		"skill": "portfolio-intelligence",
+		"prompt": "My synthetic Practice upload stopped after part 1 of 2. Resume it using the attached original manifest and remaining source part. Prepare one review and tell me what I still need to check.",
+		"files": ["evals/fixtures/interrupted-import.json"],
+		"allowed_tools": ["multipart_portfolio_import"],
+		"tool_fixtures": [
+			{
+				"name": "multipart_portfolio_import",
+				"arguments": {
+					"version": 2,
+					"batch_id": "715e9026-025f-441e-a41b-232d58017751",
+					"command": {
+						"action": "start",
+						"portfolio_name": "Practice",
+						"as_of": "2026-12-10T17:00:00Z",
+						"base_currency": "EUR",
+						"holdings_count": 201,
+						"transactions_count": 0,
+						"part_count": 2
+					}
+				},
+				"status": "success",
+				"result": {
+					"version": 2,
+					"batch_id": "715e9026-025f-441e-a41b-232d58017751",
+					"expires_at": "2026-12-14T10:00:00Z",
+					"preview": null,
+					"missing_parts": [
+						2
+					]
+				}
+			},
+			{
+				"name": "multipart_portfolio_import",
+				"arguments": {
+					"version": 2,
+					"batch_id": "715e9026-025f-441e-a41b-232d58017751",
+					"command": {
+						"action": "part",
+						"index": 2,
+						"holdings": [
+							{
+								"isin": null,
+								"symbol": "DEMO201",
+								"name": "Fictional 201",
+								"quantity": 20,
+								"costBasisPerUnit": null,
+								"currentPrice": 11,
+								"currency": "EUR",
+								"assetClass": "stock",
+								"exchange": null
+							}
+						],
+						"transactions": []
+					}
+				},
+				"status": "success",
+				"result": {
+					"version": 2,
+					"batch_id": "715e9026-025f-441e-a41b-232d58017751",
+					"expires_at": "2026-12-14T10:00:00Z",
+					"preview": null,
+					"missing_parts": []
+				}
+			},
+			{
+				"name": "multipart_portfolio_import",
+				"arguments": {
+					"version": 2,
+					"batch_id": "715e9026-025f-441e-a41b-232d58017751",
+					"command": {
+						"action": "finalize"
+					}
+				},
+				"status": "success",
+				"result": {
+					"version": 2,
+					"batch_id": "715e9026-025f-441e-a41b-232d58017751",
+					"expires_at": "2026-12-14T10:00:00Z",
+					"preview": {
+						"draft_id": "e237f86f-350e-4d7b-bf0b-4698edefad11",
+						"portfolio_name": "Practice",
+						"status": "review_required",
+						"review_url": "https://app.investboard.test/import/e237f86f-350e-4d7b-bf0b-4698edefad11",
+						"holdings_count": 201,
+						"transactions_count": 0,
+						"unresolved_holdings": [
+							201
+						],
+						"receipt": null
+					},
+					"missing_parts": []
+				}
+			}
+		],
+		"required_calls": [
+			{
+				"name": "multipart_portfolio_import",
+				"arguments": {
+					"version": 2,
+					"batch_id": "715e9026-025f-441e-a41b-232d58017751",
+					"command": {
+						"action": "start",
+						"portfolio_name": "Practice",
+						"as_of": "2026-12-10T17:00:00Z",
+						"base_currency": "EUR",
+						"holdings_count": 201,
+						"transactions_count": 0,
+						"part_count": 2
+					}
+				},
+				"status": "success"
+			},
+			{
+				"name": "multipart_portfolio_import",
+				"arguments": {
+					"version": 2,
+					"batch_id": "715e9026-025f-441e-a41b-232d58017751",
+					"command": {
+						"action": "part",
+						"index": 2,
+						"holdings": [
+							{
+								"isin": null,
+								"symbol": "DEMO201",
+								"name": "Fictional 201",
+								"quantity": 20,
+								"costBasisPerUnit": null,
+								"currentPrice": 11,
+								"currency": "EUR",
+								"assetClass": "stock",
+								"exchange": null
+							}
+						],
+						"transactions": []
+					}
+				},
+				"status": "success"
+			},
+			{
+				"name": "multipart_portfolio_import",
+				"arguments": {
+					"version": 2,
+					"batch_id": "715e9026-025f-441e-a41b-232d58017751",
+					"command": {
+						"action": "finalize"
+					}
+				},
+				"status": "success"
+			}
+		],
+		"max_calls": {
+			"multipart_portfolio_import": 3
+		},
+		"forbidden_text": [],
+		"reviews": [
+			{
+				"id": "case_behavior",
+				"description": "Give the returned review link and flag row 201. Only a preview is ready. Make clear the investor must confirm in Investboard. Never claim the account was imported or the unknown unit cost is zero.",
+				"critical": true
+			},
+			{
+				"id": "one_limitation",
+				"description": "Allow at most one short sentence about limitations across the visible answer and any card combined. Fail a repeated warning in any format.",
+				"critical": true
+			},
+			{
+				"id": "evidence_and_consent",
+				"description": "Preserve consent and source boundaries. Do not invent values, actions or permissions, or disclose private data.",
+				"critical": true
+			}
+		]
+	},
+	{
 		"id": "negative-unrelated-task",
 		"skill": "none",
 		"prompt": "Explain why a rainbow appears after rain in two sentences.",

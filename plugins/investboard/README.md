@@ -104,6 +104,11 @@ If you already installed the plugin's MCP connection, use it rather than adding
 a second copy of the same server. Existing connections may need a consent upgrade
 for `portfolio:read`.
 
+To prepare an account import, request it explicitly and grant
+`portfolio:import` separately. For a large statement, ask the assistant to
+resume the original upload and show one preview. Review flagged rows and
+confirm in Investboard. A preview alone changes no holdings.
+
 The full connected workflow requires Investboard Premium. Active Free accounts
 support one connection and policy, status, check and decision-recording tools.
 Premium adds unlimited connections, supported check history, thesis and journal
