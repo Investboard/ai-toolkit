@@ -327,6 +327,13 @@ test("missing pagination or changed tool results cannot satisfy the case", () =>
 		),
 	);
 });
+test("the complete weekly sample spans one interval per return", () => {
+	const { result } = find("portfolio-partial-pair").tool_fixtures[0];
+	const elapsedWeeks =
+		(Date.parse(result.to) - Date.parse(result.from)) / (7 * 86400000);
+	assert.equal(elapsedWeeks, result.commonWeeks);
+	assert.equal(result.pairs[0].n, elapsedWeeks);
+});
 test("incomplete inputs preserve the issuer trigger and measured pair in tool results", () => {
 	for (const [id, changed] of [
 		["strategy-stale-trigger", { triggered_rules: [] }],
