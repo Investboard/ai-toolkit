@@ -1,7 +1,7 @@
 {
 	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
 	"name": "investboard",
-	"version": "2.1.6",
+	"version": "2.1.7",
 	"description": "Second brain for investing. Four skills for your files; Investboard Premium unlocks the full connected portfolio and saved-record workflow. Output is information for your own decisions, not professional financial advice.",
 	"author": {
 		"name": "Investboard",
@@ -35,8 +35,8 @@
 					"Check a change I am considering against my investment strategy.",
 					"Help me develop an investment thesis and work through the decision."
 				],
-				"logo": "./assets/icon.png",
-				"composerIcon": "./assets/icon.png",
+				"logo": "./.claude-plugin/icon.png",
+				"composerIcon": "./.claude-plugin/icon.png",
 				"supportURL": "https://investboard.com/help"
 			}
 		}
