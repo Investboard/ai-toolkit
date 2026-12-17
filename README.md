@@ -75,6 +75,41 @@ Add the Investboard marketplace, then install its plugin:
 
 Start a new conversation. The plugin includes all four skills and the Investboard MCP connection. Complete OAuth when you want account access; review the requested permissions before connecting.
 
+From a terminal, use the Claude Code CLI.
+
+```sh
+claude plugin marketplace add Investboard/ai-toolkit
+claude plugin install investboard@investboard
+```
+
+### Local ZIP alternative
+
+The plugin ZIP has its manifest, MCP configuration and four skills at the root.
+The marketplace ZIP contains an `investboard-marketplace` directory with one
+plugin at `plugins/investboard`. Extract the marketplace ZIP before registering it.
+
+In Claude Code, replace the path below with the path to the extracted directory.
+
+```text
+/plugin marketplace add /absolute/path/to/investboard-marketplace
+/plugin install investboard@investboard
+```
+
+In Codex, register the extracted marketplace with the following command.
+
+```text
+codex plugin marketplace add /absolute/path/to/investboard-marketplace
+```
+
+Open the desktop plugin directory, select the Investboard source and install
+Investboard. Start a new conversation after installation. These local
+marketplace routes are alternatives to the published plugin and public GitHub
+marketplace.
+
+The plugin also uses the Agent Plugins format. For clients such as Cursor,
+follow the client's local import instructions. See the installation guide for
+current instructions and the release acceptance record for tested versions.
+
 ## Install individual skills
 
 For native client setup, see [VS Code / GitHub Copilot](clients/vscode/README.md)

@@ -38,3 +38,19 @@ test("both marketplaces resolve the same plugin with an unreferenced Claude dire
 	assert.equal(directory.version, portable.version);
 	assert.equal(gemini.version, portable.version);
 });
+
+test("setup commands stay in the repository guide outside the directory package", async () => {
+	const market = await json(".claude-plugin/marketplace.json");
+	const entry = market.plugins.find((item) => item.name === "investboard");
+	const plugin = new URL(`${entry.source}/`, root);
+	const instructions = /\b(?:install|download|npm|npx|wget|curl|sudo|SessionStart|CLAUDE\.md)\b|^\x60{3}(?:sh|bash|zsh|shell)\b|^\s*\/?(?:claude |codex )?plugin marketplace add\b/im;
+	for (const path of await readdir(plugin, { recursive: true })) {
+		const file = new URL(path, plugin);
+		if ((await lstat(file)).isDirectory() || path.endsWith(".png")) continue;
+		const text = await readFile(file, "utf8");
+		assert.doesNotMatch(text, instructions, path);
+		assert.doesNotMatch(text, /\$[A-Z_]{2,}\b/, path);
+	}
+	const guide = await readFile(new URL("README.md", root), "utf8");
+	assert.match(guide, /\/plugin install investboard@investboard/);
+});
