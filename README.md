@@ -148,8 +148,9 @@ include one connection for policy and status, checks and recording decisions you
 Your AI assistant provider's subscription is separate from Investboard Premium.
 Connecting an assistant does not start a subscription or change your plan.
 
-[Create an Investboard account](https://investboard.com/sign-up) and complete setup,
-then return to your assistant to connect. [Compare Free and Premium](https://investboard.com/pricing).
+Connect from your assistant. Sign in or create your account in the connection
+window, then review the permission request. You can set up your mandate and
+bring your holdings after connecting. [Compare Free and Premium](https://investboard.com/pricing).
 
 [Choose your assistant and install Investboard](https://investboard.com/product/ai-toolkit#install)
 
@@ -159,14 +160,19 @@ Use the direct remote MCP endpoint with OAuth:
 https://app.investboard.com/mcp
 ```
 
-Sign in to your own Investboard account. If you already have this connection, use it instead of adding a duplicate. Portfolio access requires `portfolio:read` consent and enabled portfolio sharing in Investboard.
+If you already have a connection, use it. Portfolio reads require your permission
+and enabled portfolio sharing in Investboard.
 
-Start with: “Read my Investboard policy and explain its date and rules. Do not run a check or record a decision yet.”
+For a first mandate, try “Help me set up my investment rules.” If your assistant
+supports drafting, it can ask for your answers in chat. You can resume an
+unfinished mandate in Investboard. If you also have holdings ready for review,
+one link takes you through signing and a separate import approval.
 
 ### Connected capabilities
 
 | Tools | Capability |
 | --- | --- |
+| `prepare_mandate` | Draft a first mandate from your answers. Only you can sign in Investboard. |
 | `get_policy`, `get_status` | Read your investment mandate and its current standing. |
 | `check_action`, `record_decision` | Save a hypothetical check and record an outcome you explicitly state. |
 | `get_reflection_history`, `get_own_record`, `get_journal` | Retrieve permitted checks, theses and journal entries. |
@@ -178,8 +184,9 @@ Start with: “Read my Investboard policy and explain its date and rules. Do not
 
 ### Prepare or resume an import
 
-Request an import explicitly and approve `portfolio:import` on a connection
-that supports it. A request to analyze a file leaves your account unchanged.
+Request an import explicitly. A request to analyze a file leaves your account
+unchanged. Reuse an existing preview when possible. A new request for the
+same account name from the same assistant can cancel the waiting preview.
 For a large statement, keep the same account, client and original batch
 details. Ask your assistant to resume the upload and send only the missing
 parts. Check flagged rows in the single preview and confirm in Investboard.
@@ -197,7 +204,7 @@ The full connected workflow requires **Investboard Premium**. Active Free accoun
 Checks and stated decisions are saved in your account. Imports remain pending
 until you confirm them; prepared portfolio reviews require your approval in
 Investboard. Account stress tests create history records. The tools do not
-submit orders, transfer money, change your mandate, or edit theses and journal
+submit orders, transfer money, change your signed mandate, or edit theses and journal
 reviews. Portfolio reads can include holding values when authorized; they do not
 return brokerage credentials or account numbers. Keep evidence dates, currencies
 and coverage with any interpretation. Historical correlations do not guarantee

@@ -36,15 +36,16 @@ Ask which holdings overlap, what changed since your last review, or how a
 proposed change fits your rules. File-only conversations use the information
 you provide.
 
-For account access, sign in to [Investboard](https://investboard.com/sign-up)
-and review the requested permission. If you have no signed mandate, ask to
-prepare one. You can answer the questions in chat when available or complete
-them in Investboard. Only you can sign the mandate.
+Connect from your assistant. Sign in or create an Investboard account and
+review the requested permission. If you have an unfinished mandate, follow
+the link to resume it. For your first mandate, you can answer the questions
+in chat when available or complete them in Investboard. Only you can sign.
 
 If you also want to bring holdings, ask for a single preview of your account.
-For a large statement, resume the same upload. Open the review link to finish
-your mandate, check flagged rows and confirm the holdings. A preview alone
-changes no saved holdings.
+If a preview is waiting, use it again. For a large statement, resume the same
+upload. Follow the review link to finish and sign your mandate, check any
+flagged rows and approve the holdings separately. Only approval changes
+your saved holdings.
 
 Checks save hypothetical proposals. Decisions save only the outcome you state.
 The tools cannot sign a mandate, place orders or transfer money. You can

@@ -74,6 +74,23 @@ conceptual parts of the question. Do not invent tool names or return series.
 If Investboard is connected and the investor wants context against their own
 strategy, use `get_policy` and, where relevant, `get_status`. These provide
 mandate context, not the holdings or returns needed for portfolio calculations.
+If no signed mandate exists, answer what you can, then offer to resume an
+unfinished mandate or prepare a first draft. If `prepare_mandate` is
+available and the investor agrees, call it without arguments. Ask its
+questions in order and use only their own answers. On `draft_exists`, let
+them finish in Investboard without repeating the questions. On
+`needs_confirmation`, show the four proposed answers and ask whether to
+replace the earlier agent draft. Repeat those answers with `replacement_token`
+as `confirm_replace` only after an explicit yes. Stop on `draft_changed`
+and ask whether to start again. Without this tool, use the setup link
+Investboard supplies.
+
+Offer to bring holdings before sharing the setup link. Reuse an existing
+review and only prepare a new import when explicitly requested. For a
+pending review, share only its link, which leads through signing first.
+Let the investor choose among multiple waiting reviews in Investboard.
+Only they may sign and confirm holdings. Then return to their question.
+
 Portfolio analysis itself does not need `check_action` or `record_decision`:
 both save records. Use them only for a separately requested concrete check or
 an outcome the investor has stated.
