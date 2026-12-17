@@ -1,7 +1,7 @@
 {
 	"name": "investboard",
 	"displayName": "Investboard",
-	"version": "2.1.8",
+	"version": "2.1.9",
 	"description": "Second brain for investing. Four skills for your files; Investboard Premium unlocks the full connected portfolio and saved-record workflow. Output is information for your own decisions, not professional financial advice.",
 	"author": {
 		"name": "Investboard",
@@ -9,7 +9,7 @@
 	},
 	"homepage": "https://investboard.com/help",
 	"privacyPolicyUrl": "https://investboard.com/privacy",
-	"documentationUrl": "https://investboard.com/product/ai-toolkit#install",
+	"documentationUrl": "https://investboard.com/product/ai-toolkit",
 	"supportUrl": "https://investboard.com/help",
 	"termsOfServiceUrl": "https://investboard.com/terms",
 	"repository": "https://github.com/Investboard/ai-toolkit",

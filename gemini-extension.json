@@ -1,6 +1,6 @@
 {
   "name": "investboard",
-  "version": "2.1.8",
+  "version": "2.1.9",
   "description": "Investment strategy, decisions, theses and portfolio intelligence with supplied files or authorized Investboard account context.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {

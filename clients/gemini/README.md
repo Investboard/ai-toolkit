@@ -50,7 +50,7 @@ prepare a self-contained archive with regular files:
 python3 scripts/prepare-client-installers.py --output-dir /tmp/investboard-client-installers
 ```
 
-Extract `investboard-gemini-2.1.8.zip` and install the extracted directory with
+Extract `investboard-gemini-2.1.9.zip` and install the extracted directory with
 `gemini extensions install /absolute/path/to/extracted-directory`.
 The archive has its manifest at the root and all four skills under `skills/`.
 This Gemini archive is separate from the complete plugin and individual skill
