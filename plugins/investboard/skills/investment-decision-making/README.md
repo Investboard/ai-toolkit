@@ -9,8 +9,9 @@ connection for policy and status, checks and recording decisions you state.
 Your AI assistant provider's subscription is separate from Investboard Premium.
 Connecting an assistant does not start a subscription or change your plan.
 
-[Create an Investboard account](https://investboard.com/sign-up) and complete
-setup, then return to your assistant to connect.
+Connect from your assistant and sign in or create an Investboard account.
+You can draft your first mandate in chat if your assistant supports it.
+Only you can sign the mandate and approve an import in Investboard.
 [Compare Free and Premium](https://investboard.com/pricing).
 Portfolio reads also need your permission and enabled portfolio sharing.
 
@@ -26,9 +27,10 @@ mitgeteilten Entscheidungen. Das Abonnement Ihres KI-Anbieters ist von
 Investboard Premium getrennt. Das Verbinden eines Assistenten startet kein
 Abonnement und ändert Ihren Tarif nicht.
 
-[Erstellen Sie Ihr Investboard-Konto](https://investboard.com/sign-up) und
-schließen Sie die Einrichtung ab. Kehren Sie danach zu Ihrem Assistenten zurück,
-um die Verbindung herzustellen.
+Starten Sie die Verbindung in Ihrem Assistenten. Melden Sie sich an oder
+erstellen Sie ein Investboard-Konto. Wenn Ihr Assistent es unterstützt,
+können Sie Ihr erstes Mandat im Chat entwerfen. Nur Sie können das Mandat
+in Investboard unterschreiben und einen Import bestätigen.
 [Free und Premium vergleichen](https://investboard.com/de/preise).
 Portfolioabrufe benötigen zusätzlich Ihre Freigabe und aktiviertes Teilen.
 

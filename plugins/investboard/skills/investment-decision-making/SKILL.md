@@ -53,9 +53,24 @@ they are available. Use connected mode when the investor requests that context.
 ## Work through a current decision
 
 In connected mode, read `get_policy` before allocation reasoning, once per
-conversation, and `get_status` if current standing matters. Ground the discussion in the
-investor's stated goal and rules. Separate what is known now, assumptions,
-trade-offs, missing evidence and what would change the investor's mind.
+conversation, and `get_status` if current standing matters. If Investboard
+reports no signed mandate, offer to resume an unfinished one at its link.
+If `prepare_mandate` is available, offer a first draft in chat. Start with no
+arguments, ask the returned questions and use only the investor's answers.
+For `draft_exists`, let them finish in Investboard without asking again.
+For `needs_confirmation`, show the four proposed answers and ask before
+replacing a prior agent draft. Only after an explicit yes, resend those
+answers with `replacement_token` as `confirm_replace`. Stop on `draft_changed`
+and ask whether to start over.
+
+Reuse holdings already waiting for review. Otherwise offer to bring them
+with `prepare_portfolio_import` if available. Proceed only on explicit request.
+Ask before replacing a waiting preview.
+Share one link, the pending `review_url` for `review_required` or the setup
+link otherwise. Let the investor choose if Investboard offers a picker.
+They complete missing steps, sign and confirm holdings in Investboard.
+If they prefer to continue now, use their stated goals and rules. Separate
+known facts, assumptions, trade-offs, gaps and what would change their mind.
 
 Preserve the investor's verbs and degree of commitment. "Revisit" or "review"
 after new evidence does not mean "exit", "sell", a stop-loss or a precommitted

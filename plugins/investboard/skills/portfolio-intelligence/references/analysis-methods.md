@@ -34,8 +34,11 @@ them as if they were fully valued positive holdings.
 Only use import tools for an explicit import request and a connection with
 `portfolio:import` consent. Keep one account in one preview. Use the investor's
 source date, currency, quantities and identifiers. Use null for an unknown
-price or unit cost. A new valid submission with the same name can replace a
-waiting preview, so recover an interrupted submission first.
+price or unit cost. Recover an interrupted submission first. A valid new
+request or multipart finalization cancels this client's pending preview
+for the same account name, ignoring case and surrounding spaces. Ask for
+explicit approval before replacing one. If the needed tool is unavailable,
+use Investboard's import workflow.
 
 - Use `prepare_portfolio_import` for up to 200 holdings and 200 transactions
   within 256 KiB. Retry with the identical payload and `request_id`.
@@ -56,11 +59,18 @@ throughout. Set `command.action` for each step.
 3. Send `finalize` only for an active batch with no missing parts and no
    preview. After a timeout, resume from `start` to check the result. Never
    finalize a cancelled batch or automatically replace an expired one.
+4. Send `cancel` only on an explicit request to discard an unfinished batch.
+   Explain that cancellation deletes its staged parts.
 
-Show the returned preview's counts, rows needing attention and `review_url`.
-The investor confirms in Investboard. To check progress or recover a receipt,
-read `get_portfolio_import` with the preview's `draft_id` on the same
-connection. Only `confirmed` means saved.
+Show the returned counts and any rows needing attention. Share `review_url`
+only for `review_required`, using `preview.review_url` for multipart. Never
+forward a closed review link. If several reviews are pending, share the
+returned picker and let the investor choose. Without a signed mandate,
+offer chat setup through `prepare_mandate` if available before sharing the
+single review link. The investor completes and signs their mandate first,
+then confirms holdings in Investboard. To check progress or recover a receipt,
+use `get_portfolio_import` if available with the preview's `draft_id` on the
+same connection. Only `confirmed` means saved.
 
 ## Look-through
 
